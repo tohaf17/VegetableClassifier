@@ -1,0 +1,96 @@
+﻿<Window x:Class="WpfApp1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp1"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="600" Width="900">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="360" />
+            <ColumnDefinition Width="10" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+
+        <!-- Left panel: controls -->
+        <StackPanel Grid.Column="0" Orientation="Vertical" HorizontalAlignment="Stretch">
+            <TextBlock Text="Dataset" FontWeight="Bold" Margin="0,0,0,6" />
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <Button Content="Import Dataset" Width="120" Command="{Binding ImportDatasetCommand}" />
+                <Button Content="Clear" Width="60" Margin="6,0,0,0" Command="{Binding ClearDatasetCommand}" />
+            </StackPanel>
+
+
+            <TextBlock Text="Model" FontWeight="Bold" Margin="0,12,0,6" />
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <Button Content="Train" Width="80" Command="{Binding TrainCommand}" />
+                <Button Content="Save Model" Width="90" Margin="6,0,0,0" Command="{Binding SaveModelCommand}" />
+                <Button Content="Load Model" Width="90" Margin="6,0,0,0" Command="{Binding LoadModelCommand}" />
+            </StackPanel>
+
+
+            <TextBlock Text="Predict" FontWeight="Bold" Margin="0,12,0,6" />
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                <Button Content="Pick Image" Width="120" Command="{Binding PickImageCommand}" />
+                <Button Content="Predict" Width="80" Margin="6,0,0,0" Command="{Binding PredictCommand}" />
+            </StackPanel>
+
+
+            <TextBlock Text="Parameters" FontWeight="Bold" Margin="0,12,0,6" />
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="k:" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <TextBox Width="40" Text="{Binding KNeighbors, UpdateSourceTrigger=PropertyChanged}" />
+                <TextBlock Text="Resize:" Margin="12,0,6,0" VerticalAlignment="Center" />
+                <TextBox Width="40" Text="{Binding Resize, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+
+
+            <TextBlock Text="Dataset preview" FontWeight="Bold" Margin="0,12,0,6" />
+            <TextBlock Text="Labels:" FontWeight="SemiBold" />
+            <ItemsControl ItemsSource="{Binding LabelCounts}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Key}" Width="120" />
+                            <TextBlock Text="{Binding Value}" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+
+            <TextBlock Text="Log" FontWeight="Bold" Margin="0,12,0,6" />
+            <ListBox ItemsSource="{Binding Log}" Height="200" />
+        </StackPanel>
+
+
+        <GridSplitter Grid.Column="1" Width="6" HorizontalAlignment="Stretch" />
+
+
+        <!-- Right panel: image & result -->
+        <StackPanel Grid.Column="2" Orientation="Vertical">
+            <Border BorderBrush="Gray" BorderThickness="1" Height="360" Margin="0,0,0,8">
+                <Image Source="{Binding SelectedImage}" Stretch="Uniform" />
+            </Border>
+
+
+            <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                <TextBlock Text="Prediction:" FontSize="18" FontWeight="Bold" VerticalAlignment="Center" />
+                <TextBlock Text="{Binding Prediction}" FontSize="18" Margin="8,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+
+
+            <TextBlock Text="Validation" FontWeight="Bold" Margin="0,12,0,6" />
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Accuracy:" />
+                <TextBlock Text="{Binding LastAccuracy}" Margin="6,0,0,0" />
+            </StackPanel>
+
+
+            <TextBlock Text="Notes / Usage" FontWeight="Bold" Margin="0,12,0,6" />
+            <TextBlock TextWrapping="Wrap">Import a dataset folder. Subfolders become labels. Train the model, then pick an image and click Predict. Save/Load model as JSON.</TextBlock>
+        </StackPanel>
+    </Grid>
+</Window>
